@@ -4,6 +4,7 @@
 <meta name="claude:search" content="Flockenflitzer ist ein 3D-Kart-Rennspiel für Kinder in einer verschneiten Weihnachtswelt. Man fährt frei durch eine offene Welt mit elf Gegenden, löst Missionen und kleine Rätsel und startet Rennen über drei Runden gegen sieben Gegner. Mit Tag- und Nachtwechsel, Nordlicht, eigenen Figuren und einfacher Handy-Steuerung.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0f2b6b">
+<link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="Flockenflitzer">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Titan+One&display=swap">
 <style>
 :root{color-scheme:light;--red:#e2333d;--ink:#16234a;--ice:#e6f3ff;--gold:#ffc832;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
@@ -40,7 +41,7 @@ h1,h2,.btn,#big,#place{font-family:"Titan One","Arial Black",sans-serif;font-wei
 .por #menu{background:linear-gradient(rgba(10,24,70,.5),transparent 40%,rgba(10,24,70,.5));align-items:center}.por #menu .logo{align-self:center;margin-top:36px}.por #menu nav{margin-bottom:30px}
 .por #bFull{top:calc(150px + var(--st));bottom:auto!important}#bFull{position:absolute;right:calc(16px + var(--sr));bottom:calc(16px + var(--sb));font-size:15px;padding:10px 14px}
 </style>
-<section id="menu" class="scr" hidden><div><h1 class="logo">Flockenflitzer</h1><p id="menuS"></p><p id="ver">Version 2.0</p></div>
+<section id="menu" class="scr" hidden><div><h1 class="logo">Flockenflitzer</h1><p id="menuS"></p><p id="ver">Version 2.1</p></div>
 <nav><button class="btn go" id="bFree">Welt erkunden</button><button class="btn gn" id="bRace">Rennen fahren</button><div><button class="btn" id="bSel">Figur und Kart</button><button class="btn" id="bSet">Einstellungen</button></div></nav><button class="btn lt" id="bFull">Vollbild</button></section>
 
 <style>
@@ -1345,7 +1346,7 @@ async function boot() {
     await P(14, 'Straßen werden gebaut …'); buildRoads(); await P(24, 'Berge wachsen …'); buildHeight(); buildRoadGrid(); puzzlePlaces(); await P(38, 'Bäume werden geschmückt …'); makeProps(); landmarks(scene); skyIslands(); await P(52, 'Häuser bekommen Lichter …'); buildTunnels(scene); buildRoadMeshes(scene); buildArches(scene); scatter(); buildPuzzles(); await P(66, 'Kakao wird gekocht …'); liquids(scene); propDraw = new PropDraw(scene); buildHalos(scene); bakeLights(); terr = new Terrain(scene); sky = new Sky(scene); snow = new Snow(scene); parts = new Particles(scene); await P(76, 'Geschenke werden verteilt …'); placePickups(); buildMissionStuff(); sleigh.init(); haz.init(); tracks.init(); wind.init(); buildMap(); await P(86, 'Alle steigen ein …'); makeFaces();
     { const l = new T3.DirectionalLight('#fff', 2.4); l.position.set(4, 8, 7); l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.camera.left = l.shadow.camera.bottom = -7; l.shadow.camera.right = l.shadow.camera.top = 7; l.shadow.normalBias = .05; studio.add(l, new T3.HemisphereLight('#cfe8ff', '#8a9ed0', 2)); studio.background = canvasTex(16, 512, (x) => { const g = x.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, '#0f2b6b'); g.addColorStop(.62, '#3f8fd8'); g.addColorStop(.8, '#bfe4ff'); g.addColorStop(1, '#e8f5ff'); x.fillStyle = g; x.fillRect(0, 0, 16, 512); }, false); const f = new Geo(); f.cyl(4.2, 4.6, .7, '#f3f9ff', { y: -.36, q: 48, glow: -1 }).cyl(4.62, 4.7, .5, '#e2333d', { y: -.75, q: 48, glow: -1 }); for (let i = 0; i < 24; i++) f.sph(.17, LAMPS[i % 5], { x: Math.cos(i / 24 * TAU) * 4.66, z: Math.sin(i / 24 * TAU) * 4.66, y: -.6, q: 7, glow: 2 }); const m = mesh(f, MAT.actor); m.receiveShadow = true; studio.add(m); }
     await P(93, 'Gleich geht’s los …'); SND.mv = SV.mv / 10; SND.sv = SV.sv / 10; setQual(2); addEventListener('resize', resize); bindInput(); syncSeg(); sky.t = .74; terr.update({ x: BIGTREE.x, z: BIGTREE.z }, view, 400); goMenu(); draw(.016); $('load').classList.add('bye'); setTimeout(() => $('load').remove(), 700); last = performance.now(); requestAnimationFrame(loop);
-  } catch (e) { console.error(e); $('loadT').textContent = 'Das Spiel konnte nicht starten. Bitte lade die Seite neu oder öffne sie in einem anderen Browser.'; $('loadB').style.width = '0'; }
+  } catch (e) { console.error(e); $('loadT').textContent = !ren ? 'Dieser Browser kann keine 3D-Grafik zeigen (WebGL ist aus). Bitte Hardwarebeschleunigung einschalten oder einen anderen Browser nehmen.' : 'Das Spiel konnte nicht starten. Bitte lade die Seite neu oder öffne sie in einem anderen Browser.'; $('loadB').style.width = '0'; }
 }
 window.GAME = { G, SV, inp, sim, draw, updHud, ev: s => eval(s) };
 
